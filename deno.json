@@ -1,21 +1,35 @@
 {
   "name": "assefa-bingo-game",
   "version": "1.0.0",
-  "description": "Multiplayer Bingo Game Server",
+  "description": "Multiplayer Bingo Game Server - Assefa Digital Bingo",
   "tasks": {
-    "start": "deno run --allow-net --allow-read server.ts",
-    "dev": "deno run --watch --allow-net --allow-read server.ts",
-    "test": "deno test --allow-net"
+    "start": "deno run --allow-net --allow-read --allow-env server.ts",
+    "dev": "deno run --watch --allow-net --allow-read --allow-env server.ts",
+    "prod": "deno run --allow-net --allow-read --allow-env server.ts"
   },
   "imports": {
-    "@std/http": "https://deno.land/std@0.177.0/http/mod.ts",
-    "@std/ws": "https://deno.land/std@0.177.0/ws/mod.ts"
+    "@std/http": "https://deno.land/std@0.200.0/http/mod.ts",
+    "@std/encoding": "https://deno.land/std@0.200.0/encoding/mod.ts"
   },
   "compilerOptions": {
-    "lib": ["deno.window", "dom", "esnext"]
+    "lib": ["deno.window", "dom", "esnext"],
+    "strict": true
   },
   "deploy": {
     "project": "assefa-bingo-game",
-    "exclude": ["node_modules/", "frontend/", "*.test.ts"]
+    "exclude": ["node_modules/", "*.test.ts", "*.spec.ts"]
+  },
+  "fmt": {
+    "files": {
+      "include": ["*.ts"],
+      "exclude": ["node_modules/"]
+    },
+    "options": {
+      "useTabs": false,
+      "lineWidth": 80,
+      "indentWidth": 2,
+      "singleQuote": false,
+      "proseWrap": "preserve"
+    }
   }
 }
